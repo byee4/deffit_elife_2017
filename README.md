@@ -22,6 +22,8 @@ jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=pyth
 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=python2 notebooks/reviewer_responses_minor_ws254.ipynb
 ```
 
+The same environment is available as a container, `ghcr.io/yeolab/deffit_elife_2017:1.0.0` ([Dockerfile](https://github.com/YeoLab/containers/tree/main/images/deffit_elife_2017/1.0.0)).
+
 Run the main notebook first; the reviewer notebook reads its outputs. The main notebook loads the full WS254 GFF3 (4.7 GB) and needs about 128 GB of memory.
 
 Inputs (paths are set at the top of each notebook):
@@ -39,6 +41,12 @@ Both notebooks were re-run in 2026 with `environment.yml`. The results match the
 - Supplementary file 1 tables: the same rows.
 - Supplementary file 2: the same 76 upregulated and 93 downregulated genes; values agree to within 1e-7.
 - Reviewer response intron tables differ slightly (438 vs 441 edited introns; small junction count differences) because of the isoform tie-breaking above and the current junction-counter code.
+
+Three files in the original 2017 output folder (`analysis/editor_response_minor_1/ws254`) are not written by either notebook, and the code that made them has not been found yet:
+
+- `filtered.bed`
+- `filtered.bed.annotated`
+- `unscored_editing_candidates.bed`
 
 ## Notes
 
